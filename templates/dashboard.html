@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Login Page Project</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>Login Page</h1>
+            </div>
+            <div class="nav-user">
+                <span class="user-info">Welcome, {{ username }} ({{ role }})</span>
+                <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+            </div>
+        </nav>
+        
+        <main class="dashboard-content">
+            <div class="dashboard-header">
+                <h2>Dashboard</h2>
+                <p>You have successfully logged in!</p>
+            </div>
+            
+            <div class="dashboard-cards">
+                <div class="card">
+                    <h3>User Profile</h3>
+                    <p>View and manage your profile settings.</p>
+                    <button class="btn-primary">View Profile</button>
+                </div>
+                
+                <div class="card">
+                    <h3>Settings</h3>
+                    <p>Configure your application preferences.</p>
+                    <button class="btn-primary">Settings</button>
+                </div>
+                
+                <div class="card">
+                    <h3>Security</h3>
+                    <p>Manage your security and privacy settings.</p>
+                    <button class="btn-primary">Security</button>
+                </div>
+            </div>
+            
+            <div class="dashboard-info">
+                <h3>Session Information</h3>
+                <ul>
+                    <li><strong>Username:</strong> {{ username }}</li>
+                    <li><strong>Role:</strong> {{ role }}</li>
+                    <li><strong>Login Time:</strong> {{ session.get('login_time', 'N/A') }}</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
